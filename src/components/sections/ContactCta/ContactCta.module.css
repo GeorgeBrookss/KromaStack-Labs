@@ -1,0 +1,52 @@
+.cta {
+  padding: var(--section-py) 0;
+}
+
+.inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.content {
+  max-width: 532px;
+}
+
+.description {
+  margin-top: 40px;
+  color: var(--c-iron-grey);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: var(--fw-light);
+}
+
+.button {
+  margin-top: 36px;
+}
+
+/* PNG com 4px de respiro: compensa para alinhar à borda do container */
+.bubble {
+  width: 233px;
+  margin: -4px -5px 0 0;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .description {
+    margin-top: 36px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .bubble {
+    width: 151px;
+    margin: 48px auto 0;
+  }
+}

@@ -1,0 +1,96 @@
+/* Permite animar a cor de fundo do card (que usa degradê na borda) */
+@property --bg {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #f7fffe;
+}
+
+.cases {
+  padding: var(--section-py) 0;
+}
+
+.grid {
+  margin-top: 34px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px 36px;
+}
+
+/* Card do Style Guide: borda em degradê ash → slate, sombra e fundo no hover */
+.card {
+  --bg: var(--c-mint-cream);
+  height: 100%;
+  padding: 24px 24px 25px;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    linear-gradient(135deg, var(--c-ash-grey) 0%, var(--c-slate-grey) 100%) border-box;
+  box-shadow: 0 2px 4px rgb(23 31 34 / 0.2);
+  transition: --bg 0.2s ease;
+}
+
+.card:hover {
+  --bg: var(--c-card-hover);
+}
+
+.thumb {
+  width: 100%;
+  height: 164px;
+  border-radius: var(--r-sm);
+  background: var(--c-placeholder);
+  object-fit: cover;
+}
+
+.title {
+  margin-top: 24px;
+  font-family: var(--f-text);
+  font-weight: var(--fw-semibold);
+  font-size: 22px;
+  line-height: 28px;
+  color: var(--c-carbon-black);
+}
+
+.description {
+  margin-top: 16px;
+  color: var(--c-iron-grey);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: var(--fw-light);
+}
+
+.price {
+  margin-top: 14px;
+  color: var(--c-carbon-black);
+  font-weight: var(--fw-semibold);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .description {
+    margin-top: 18px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .price {
+    margin-top: 16px;
+  }
+}

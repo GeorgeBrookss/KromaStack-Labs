@@ -1,0 +1,94 @@
+/*
+ * O layout desktop é um frame de 1440px: o bloco azul encosta na borda
+ * direita do frame (não da tela). Em telas maiores, o frame é centralizado.
+ */
+.frame {
+  max-width: var(--frame);
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 45.5556cqw; /* 656 / 1440 */
+  align-items: center;
+  padding-top: 36px;
+  padding-left: max(var(--gutter), (100cqw - var(--container)) / 2);
+}
+
+.content {
+  max-width: 552px;
+  padding-right: 32px;
+  margin-top: 64px; /* desloca o bloco de texto como no layout */
+}
+
+.title {
+  font-family: var(--f-headline);
+  font-weight: var(--fw-semibold);
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--c-carbon-black);
+}
+
+.accent {
+  color: var(--c-royal-blue);
+}
+
+.description {
+  margin-top: 32px;
+  max-width: 520px;
+  color: var(--c-iron-grey);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: var(--fw-light);
+}
+
+.cta {
+  margin-top: 32px;
+}
+
+/* ---------- Tablet e mobile: visual em cima, texto embaixo ---------- */
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: 1fr;
+    padding: calc(var(--header-top) + var(--header-h) + 24px) var(--gutter) var(--section-py);
+    width: min(640px, 100%);
+    margin-inline: auto;
+  }
+
+  .visual {
+    order: -1;
+  }
+
+  .content {
+    max-width: none;
+    padding-right: 0;
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .grid {
+    width: 100%;
+    padding-bottom: var(--section-py);
+  }
+
+  .desktopBreak {
+    display: none;
+  }
+
+  .title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .description {
+    margin-top: 24px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .cta {
+    margin-top: 24px;
+  }
+}

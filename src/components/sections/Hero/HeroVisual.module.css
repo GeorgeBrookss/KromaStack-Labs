@@ -1,0 +1,80 @@
+.visual {
+  container-type: inline-size;
+  width: 100%;
+}
+
+/* 1u = largura / 656 (largura da composição no frame de 1440) */
+.stage {
+  --u: calc(100cqw / 656);
+  --stage-h: 552;
+  position: relative;
+  height: calc(var(--u) * var(--stage-h));
+}
+
+.blue {
+  position: absolute;
+  inset: 0 0 0 calc(var(--u) * 101);
+  background: var(--c-royal-blue);
+}
+
+.frame {
+  position: absolute;
+  left: calc(var(--u) * var(--x));
+  top: calc(var(--u) * var(--y));
+  width: calc(var(--u) * var(--w));
+  height: calc(var(--u) * var(--h));
+  background: var(--c-ash-grey);
+  border-radius: calc(var(--u) * 4);
+  box-shadow: 0 calc(var(--u) * 4) calc(var(--u) * 14) rgb(23 31 34 / 0.18);
+}
+
+.photo {
+  position: absolute;
+  left: calc(var(--u) * var(--ix));
+  top: calc(var(--u) * var(--iy));
+  width: calc(var(--u) * var(--iw));
+  height: calc(var(--u) * var(--ih));
+  object-fit: cover;
+}
+
+.selection {
+  position: absolute;
+  left: 0;
+  top: calc(var(--u) * 319);
+  width: calc(var(--u) * 235);
+  height: calc(var(--u) * 173);
+  border: 1px solid var(--c-turquoise);
+}
+
+.handle {
+  position: absolute;
+  width: max(6px, calc(var(--u) * 10));
+  aspect-ratio: 1;
+  background: var(--c-slate-grey);
+  border: 1px solid var(--c-turquoise);
+  transform: translate(-50%, -50%);
+}
+
+.handle[data-pos='tl'] { left: 0; top: 0; }
+.handle[data-pos='tr'] { left: 100%; top: 0; }
+.handle[data-pos='bl'] { left: 0; top: 100%; }
+.handle[data-pos='br'] { left: 100%; top: 100%; }
+
+.cursor {
+  position: absolute;
+  left: calc(var(--u) * 206);
+  top: calc(var(--u) * 419);
+  width: calc(var(--u) * 110);
+  height: calc(var(--u) * 130);
+}
+
+/* Mobile/tablet: bloco azul mais alto e com cantos arredondados (layout 320px) */
+@media (max-width: 1023px) {
+  .stage {
+    --stage-h: 595;
+  }
+
+  .blue {
+    border-radius: var(--r-sm);
+  }
+}

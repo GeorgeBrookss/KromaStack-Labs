@@ -1,0 +1,22 @@
+/* Headline / Large (desktop) → Headline / Small (mobile) */
+.title {
+  font-family: var(--f-headline);
+  font-weight: var(--fw-semibold);
+  font-size: 32px;
+  line-height: 40px;
+}
+
+.dark {
+  color: var(--c-carbon-black);
+}
+
+.light {
+  color: var(--c-mint-cream);
+}
+
+@media (max-width: 767px) {
+  .title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}

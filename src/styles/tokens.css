@@ -1,0 +1,54 @@
+/* Design tokens extraídos do Style Guide (Figma) */
+:root {
+  /* Paleta primária */
+  --c-turquoise: #23e7d3;
+  --c-royal-blue: #2362e7;
+  /* Escala de cinza */
+  --c-mint-cream: #f7fffe;
+  --c-ash-grey: #c1d1cf;
+  --c-slate-grey: #748b91;
+  --c-iron-grey: #4c5759;
+  --c-carbon-black: #171f22;
+  /* Derivadas (opacidades usadas no layout) */
+  --c-placeholder: #d9d9d9;
+  --c-card-hover: #e8f0ee;
+  --c-blue-50: rgb(35 98 231 / 0.5);
+  --c-blue-15: rgb(35 98 231 / 0.15);
+  --c-ash-50: rgb(193 209 207 / 0.5);
+
+  /* Tipografia */
+  --f-headline: 'Stack Sans Headline Variable', 'Stack Sans Headline', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-text: 'Stack Sans Text Variable', 'Stack Sans Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-semibold: 600;
+
+  /* Layout */
+  --container: 1104px;
+  --frame: 1440px;
+  --gutter: 32px;
+  --section-py: 80px;
+  --header-top: 28px;
+  --header-h: 72px;
+
+  /* Raios */
+  --r-pill: 999px;
+  --r-lg: 16px;
+  --r-md: 12px;
+  --r-sm: 8px;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --section-py: 64px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --gutter: 24px;
+    --section-py: 32px;
+    --header-top: 24px;
+    --header-h: 48px;
+  }
+}

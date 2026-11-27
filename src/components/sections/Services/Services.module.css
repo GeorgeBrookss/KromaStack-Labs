@@ -1,0 +1,80 @@
+.services {
+  padding: var(--section-py) 0;
+  background: var(--c-carbon-black);
+}
+
+.grid {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Borda em degradê turquoise → iron-grey */
+.card {
+  --icon: 48px;
+  min-height: 220px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  border: 1px solid transparent;
+  border-radius: var(--r-lg);
+  background:
+    linear-gradient(var(--c-carbon-black), var(--c-carbon-black)) padding-box,
+    linear-gradient(180deg, var(--c-turquoise) 0%, var(--c-iron-grey) 100%) border-box;
+}
+
+/* Os PNGs têm 2px de respiro (em escala 48px) em cada lado */
+.icon {
+  align-self: center;
+  height: calc(var(--icon) * 52 / 48);
+  width: auto;
+  margin-block: calc(var(--icon) * -2 / 48);
+}
+
+.cardTitle {
+  text-align: center;
+  color: var(--c-turquoise);
+  font-family: var(--f-text);
+  font-weight: var(--fw-semibold);
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.cardText {
+  color: var(--c-ash-grey);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: var(--fw-light);
+}
+
+@media (max-width: 1023px) {
+  .card {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    --icon: 32px;
+    min-height: 0;
+    padding: 24px 16px 24px 24px;
+    gap: 16px;
+  }
+
+  .cardTitle {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .cardText {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
