@@ -13,8 +13,6 @@ import procDev from '../assets/process/proc-dev.png';
 import caseBurgerama from '../assets/cases/case-burgerama.png';
 import caseButeco from '../assets/cases/case-boteco.png';
 import caseLygia from '../assets/cases/case-lygia.png';
-import caseGeorge from '../assets/cases/case-george.png';
-
 
 export const navLinks = [
   { label: 'Sobre', href: '#sobre' },
